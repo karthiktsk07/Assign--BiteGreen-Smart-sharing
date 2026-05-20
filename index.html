@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteGreen Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <header class="main-header">
+      <h1>BiteGreen Delivery</h1>
+      <nav class="nav-bar">
+        <span class="nav-link">Home</span>
+        <span class="nav-link">Group Orders</span>
+        <div class="cart-badge" id="cartBadge">🛒 Cart (0)</div>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      
+      <section class="eco-tracker-section">
+        <h2>Your Eco-Impact Dashboard</h2>
+        <p class="eco-description">
+          You've saved <strong>2.4kg of CO2</strong> this week by choosing bicycle delivery!
+        </p>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <p class="points-text" id="ecoPointsText">🌱 Green Rewards Points: 120</p>
+      </section>
+
+      <section class="group-order-section">
+        <h2>Active "Share-a-Meal" Split Carts</h2>
+        <p class="section-subtitle">Order with friends, split the delivery fee & carbon footprint seamlessly.</p>
+        <ul class="group-list">
+          <li class="group-item">
+            <span><strong>Alex's Lunch Group</strong> (3 members active)</span>
+            <button class="join-btn">Join Cart</button>
+          </li>
+          <li class="group-item">
+            <span><strong>Office Friday Pizza</strong> (5 members active)</span>
+            <button class="join-btn">Join Cart</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="restaurant-section">
+        <h2>Popular Nearby Kitchens</h2>
+        <div class="card-grid">
+          
+          <div class="restaurant-card">
+            <img 
+              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500&auto=format&fit=crop" 
+              alt="Healthy Salad Bowl" 
+              class="food-image"
+            />
+            <div class="card-content">
+              <h3>The Green Bowl Co.</h3>
+              <p class="tags">Salads • Healthy • 15-25 mins</p>
+              <span class="eco-tag">🚲 100% Carbon Neutral Delivery</span>
+              <button class="order-btn" onclick="handleOrder()">Add Featured Meal</button>
+            </div>
+          </div>
+
+          <div class="restaurant-card">
+            <img 
+              src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500&auto=format&fit=crop" 
+              alt="Artisan Pizza" 
+              class="food-image"
+            />
+            <div class="card-content">
+              <h3>Earth Crust Pizza</h3>
+              <p class="tags">Pizza • Organic • 20-30 mins</p>
+              <span class="eco-tag">🚲 100% Carbon Neutral Delivery</span>
+              <button class="order-btn" onclick="handleOrder()">Add Featured Meal</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <p>&copy; 2026 BiteGreen Inc. Making delivery sustainable, one meal at a time.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Vanilla JS state values mimicking useState hooks
+    let cartCount = 0;
+    let ecoPoints = 120;
+
+    function handleOrder() {
+      cartCount = cartCount + 1;
+      ecoPoints = ecoPoints + 15;
+
+      // Update the UI values directly
+      document.getElementById('cartBadge').innerText = `🛒 Cart (${cartCount})`;
+      document.getElementById('ecoPointsText').innerText = `🌱 Green Rewards Points: ${ecoPoints}`;
+    }
+  </script>
+</body>
+</html>
